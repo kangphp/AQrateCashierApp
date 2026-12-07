@@ -1,68 +1,52 @@
 # AQrate Cashier App
 
-AQrate Cashier App is a comprehensive Point of Sale (POS) system designed for efficiency and ease of use. It features a modern dark-themed UI, advanced inventory tracking, real-time analytics, and robust transaction management.
+A Java desktop point-of-sale portfolio project exploring retail transactions, inventory, suppliers and reporting.
 
-![Dashboard Screenshot](src/main/resources/assets/icons8-speed-48.png)
+## Architecture
 
-## Features
+```mermaid
+flowchart LR
+  D[Driver] --> V[Swing views]
+  V --> C[Controllers]
+  C --> M[Models and DAO]
+  M --> DB[(MySQL via JDBC)]
+  C -. reporting .-> S[Export and print services]
+```
 
-### 🚀 Core Features
+Logical module overview based on source layout, not a verified call graph.
 
-- **Transaction Processing**: Fast and secure checkout with support for Tax (11%), Discounts, and Multiple Payment Methods (Cash, QRIS, Transfer).
-- **Receipt Printing**: Integration with JasperReports for professional thermal receipt printing.
-- **Barcode Scanner Support**: Quickly add items to the cart using standard barcode scanners.
+| Component | Location |
+| --- | --- |
+| Entry point and login | [Driver.java](src/main/java/Driver.java) |
+| Desktop UI | [views](src/main/java/views) |
+| Business workflows | [controllers](src/main/java/controllers) |
+| Domain and data access | [models](src/main/java/models), [dao](src/main/java/dao) |
+| Database configuration | [DatabaseUtil](src/main/java/utils/DatabaseUtil.java) |
+| Reporting | [services](src/main/java/services) |
+| Build | [pom.xml](pom.xml) |
 
-### 📦 Inventory Management
+## Technology stack
 
-- **Real-time Stock Tracking**: Automatic stock deduction upon sale and addition upon incoming shipments.
-- **Stock Logs**: Detailed history of every stock movement (Incoming, Outgoing, Adjustments).
-- **Supplier Management**: Maintain a database of suppliers and their details.
-- **Low Stock Alerts**: Visual notifications when items run low to prevent stockouts.
+Java 17, Swing, FlatLaf, MySQL/JDBC, Maven, JasperReports and Apache POI. Dependency versions are declared in the Maven POM.
 
-### 📊 Analytics & Reporting
+## Local development setup
 
-- **Interactive Dashboard**: Real-time view of Total Sales, Transaction Counts, and Top Selling Items (Pie Chart).
-- **Excel Export**: One-click export of sales history to Excel (.xlsx) for offline analysis.
-- **Incoming Logs**: Track stock replenishment history.
+1. Install JDK 17, Maven and a local MySQL server.
+2. Clone the repository and enter its directory.
+3. Create a disposable local database and a dedicated least-privilege development account.
+4. Inspect the [SQL scripts](src/main/resources/sql). Establish the prerequisite schema before applying migrations in order. Never apply these to production data.
+5. Configure the local classpath resource `config.properties` using your own `db.url`, `db.user`, `db.password` and `db.driver`. Never commit real credentials.
+6. Run `mvn clean package` and resolve any dependency/build failures. Launch the `Driver` main class from an IDE configured with Maven dependencies.
+7. Configure an authorized demo account using the applicable schema.
 
-### 🎨 Modern UI/UX
+## Portfolio demonstration
 
-- **Dark Mode**: Built with FlatLaf for a sleek, modern, and eye-friendly interface.
-- **Responsive Design**: optimized for various screen sizes (within desktop context).
+Use synthetic data: create a category and item, receive stock, complete a sample sale, review inventory and sales reports, then demonstrate receipt printing and spreadsheet export where supported. Verify totals and stock movement before presenting results.
 
-## Tech Stack
+## Limitations and maintenance
 
-- **Language**: Java (JDK 17+)
-- **GUI Framework**: Swing (with FlatLaf)
-- **Database**: MySQL
-- **Build Tool**: Maven
-- **Reporting**: JasperReports
-- **Excel Export**: Apache POI
+This is a development application, not a certified payment or production retail system. Review database configuration, authentication, query parameterization, resource cleanup, transaction consistency and dependency compatibility before deployment. Payment methods in the UI are not evidence of verified payment-provider integration.
 
-## Installation
+Static review covered the Maven POM, Driver, DatabaseUtil, Database model and source layout. Build, database initialization and UI workflow tests remain outstanding.
 
-1.  **Clone the Repository**
-
-    ```bash
-    git clone https://github.com/kangphp/AQrateCashierApp.git
-    ```
-
-2.  **Database Setup**
-    - Creates a MySQL database named `aqcashier`.
-    - Import the SQL scripts located in `src/main/resources/sql/` in order:
-      1.  `migration_phase2.sql`
-      2.  `migration_phase3.sql`
-
-3.  **Build the Project**
-
-    ```bash
-    mvn clean install
-    ```
-
-4.  **Run the Application**
-    - Execute the `Driver` class in `src/main/java/Driver.java`.
-    - Default Login credentials (if RBAC enabled): `admin` / `admin` (or as configured in your DB).
-
-## License
-
-This project is open-source and available under the MIT License.
+The previous README identifies the project as MIT licensed; confirm the applicable license before redistribution.
