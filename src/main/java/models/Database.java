@@ -44,7 +44,7 @@ public class Database {
 
     @Override
     public String toString() {
-        return "Database{" + "url=" + url + ", username=" + username + ", password=" + password + '}';
+        return "Database{credentials redacted}";
     }
 
 }
